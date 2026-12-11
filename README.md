@@ -13,9 +13,7 @@ Ocean temperatures displayed a statistically significant warming trend of 0.062Â
 ### Limitations
 Buoys were not evenly spread out among the world's oceans; most were located around North America and close to shore. Several major ocean regions were poorly represented or entirely absent, limiting the generalizability of results to global sea surface temperatures.
 
-### Reproduction
+### Reproducing the Analysis
 
-1. Download ```all_buoys_monthly_summary.csv``` from the Kaggle dataset.
-2. Install the required Python libraries: pandas, numpy, matplotlib, seaborn, scikit-learn, and statsmodels.
-3. Open the Jupyter notebook and update the dataset file path.
-4. Run the notebook cells sequentially to reproduce the analysis and visualizations.
+1. Install the required Python libraries: pandas, numpy, matplotlib, seaborn, scikit-learn, and statsmodels.
+2. Open and run the Jupyter notebook sequentially to reproduce the analysis and visualizations.
