@@ -10,6 +10,9 @@ I compared linear regression models with progressively more controls for geograp
 ### Findings
 Ocean temperatures displayed a statistically significant warming trend of 0.062°C/year, which decreased to 0.049°C/year after accounting for geographic location and seasonal variation. However, the geographic distribution of buoys expanded toward warmer locations over the years. When accounting for individual buoy identities, the estimated warming trend further decreased to 0.038°C/year, a 38% reduction from the original estimate.
 
+<img src="https://raw.githubusercontent.com/tiffanydwinell/noaa-buoy-temperature-trends/main/figures/avg_yearly_water_temps.svg" width="400">
+<img src="https://raw.githubusercontent.com/tiffanydwinell/noaa-buoy-temperature-trends/main/figures/changing_buoy_network.svg" width="800">
+
 ### Limitations
 Buoys were not evenly spread out among the world's oceans; most were located around North America and close to shore. Several major ocean regions were poorly represented or entirely absent, limiting the generalizability of results to global sea surface temperatures.
 
