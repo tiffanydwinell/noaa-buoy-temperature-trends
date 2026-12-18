@@ -17,10 +17,11 @@ To isolate the effect of time on the target variable, I engineered cyclical seas
 ### Findings
 Ocean temperatures displayed a warming trend of 0.062°C/year, which decreased to 0.049°C/year after accounting for geographic location and seasonal variation. However, the buoy network had expanded toward warmer locations over the years. After accounting for this factor, the estimated warming trend further decreased to 0.038°C/year, a 38% reduction from the original estimate.
 
+<img src="https://raw.githubusercontent.com/tiffanydwinell/noaa-buoy-temperature-trends/main/figures/changing_buoy_network.svg" width="800">
+
 Five of eight geographic clusters displayed statistically significant warming trends (α=0.05). The Caribbean and tropical western Atlantic region had a higher warming rate than California coastal waters, with nonoverlapping 95% confidence intervals.
 
-<img src="https://raw.githubusercontent.com/tiffanydwinell/noaa-buoy-temperature-trends/main/figures/changing_buoy_network.svg" width="800">
-<img src="https://raw.githubusercontent.com/tiffanydwinell/noaa-buoy-temperature-trends/main/figures/cluster_trends_map.svg" width="500">
+<img src="https://raw.githubusercontent.com/tiffanydwinell/noaa-buoy-temperature-trends/main/figures/cluster_trends_map.svg" width="600">
 
 ### Limitations
 Buoys were not evenly spread out among the world's oceans; most were located around North America and close to shore. Several major ocean regions were poorly represented or entirely absent, limiting the generalizability of results to global sea surface temperatures.
