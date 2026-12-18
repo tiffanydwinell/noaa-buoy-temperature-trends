@@ -1,22 +1,36 @@
 ### Overview
-In this project, I use regression to investigate sea surface temperature trends from 1999-2025.
+In this project, I analyzed sea surface temperature trends by controlling for confounding variables and analyzing warming rates by region.
 
 ### Data
 The [dataset](https://www.kaggle.com/datasets/samoilovmikhail/ocean-buoys-data-1980-2025) I used comes from the NOAA National Data Buoy Center (NDBC) and provides ocean conditions from 1999 to 2025, collected by autonomous buoys located in several major ocean basins. I worked with the ```all_buoys_monthly_summary.csv``` file, which provides monthly summaries of the buoy data.
 
 ### Methodology
-I compared linear regression models with progressively more controls for geographic location, seasonality, and buoy-specific effects to investigate how these factors influence warming estimates. To isolate the effect of time on the target variable, I engineered cyclical seasonal features and re-calculated latitude as distance from the equator. I also removed features highly correlated with the target and filled in missing values with the variable's average or the nearest buoy's value, depending on the amount of missing data.
+I investigated sea surface temperature trends in 3 stages:
+1. First, I identified the strongest predictors of sea surface temperature using linear regression.
+2. Then, I analyzed warming trends from 1999-2025 while controlling for important features identified in Part 1 and geographic changes in the buoy network.
+3. Finally, I applied K-Medoids to identify differences in warming trends across geographic regions from 2010-2025.*
+
+**Narrower time period used in order to maintain a consistent sampling period across clusters.*
+
+To isolate the effect of time on the target variable, I engineered cyclical seasonal features and re-calculated latitude as distance from the equator. I also removed features with a high percentage of missing values and filled in missing values for ```avg_wave_height``` using temporal and spatial proximity.
 
 ### Findings
-Ocean temperatures displayed a statistically significant warming trend of 0.062°C/year, which decreased to 0.049°C/year after accounting for geographic location and seasonal variation. However, the geographic distribution of buoys expanded toward warmer locations over the years. When accounting for individual buoy identities, the estimated warming trend further decreased to 0.038°C/year, a 38% reduction from the original estimate.
+Ocean temperatures displayed a warming trend of 0.062°C/year, which decreased to 0.049°C/year after accounting for geographic location and seasonal variation. However, the buoy network had expanded toward warmer locations over the years. After accounting for this factor, the estimated warming trend further decreased to 0.038°C/year, a 38% reduction from the original estimate.
 
-<img src="https://raw.githubusercontent.com/tiffanydwinell/noaa-buoy-temperature-trends/main/figures/avg_yearly_water_temps.svg" width="400">
+Five of eight geographic clusters displayed statistically significant warming trends (α=0.05). The Caribbean and tropical western Atlantic region had a higher warming rate than California coastal waters, with nonoverlapping 95% confidence intervals.
+
 <img src="https://raw.githubusercontent.com/tiffanydwinell/noaa-buoy-temperature-trends/main/figures/changing_buoy_network.svg" width="800">
+<img src="https://raw.githubusercontent.com/tiffanydwinell/noaa-buoy-temperature-trends/main/figures/cluster_trends_map.svg" width="500">
 
 ### Limitations
 Buoys were not evenly spread out among the world's oceans; most were located around North America and close to shore. Several major ocean regions were poorly represented or entirely absent, limiting the generalizability of results to global sea surface temperatures.
 
 ### Reproducing the Analysis
 
-1. Install the required Python libraries: pandas, numpy, matplotlib, seaborn, scikit-learn, and statsmodels.
-2. Open and run the Jupyter notebook sequentially to reproduce the analysis and visualizations.
+This project was developed using Python 3.13.18.
+1. Clone or download this repository.
+2. Install the required dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Open and run all cells sequentially in the notebook (use Google Colab or Jupyter Notebook).
